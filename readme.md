@@ -55,6 +55,15 @@ Stow manages links only. Run provisioning steps independently and only when want
 ./install/tmux.sh  # idempotent TPM setup
 ```
 
+## Pi setup
+
+The opt-in `pi` package manages `AGENTS.md`, `keybindings.json`, and the files under `extensions/` and `skills/` in `~/.pi/agent`. Initialize Pi first so the target exists. Settings, credentials, sessions, and installed dependencies stay local.
+
+```bash
+./bin/dotfiles check pi
+./bin/dotfiles link pi
+```
+
 ## VS Code setup
 
 VS Code is an opt-in package because its target is macOS-specific. It manages only `settings.json`, `keybindings.json`, and `prompts/` beneath `~/Library/Application Support/Code/User`:

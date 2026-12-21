@@ -26,3 +26,12 @@ config/nvim/plugin/packer_compiled.lua
 /stow/herdr/.config/herdr/*.log
 /stow/herdr/.config/herdr/*.sock
 /stow/herdr/.config/herdr/session.json
+
+# Pi credentials, settings, and runtime state belong in ~/.pi/agent, not here.
+/stow/pi/*
+!/stow/pi/AGENTS.md
+!/stow/pi/keybindings.json
+!/stow/pi/extensions/
+!/stow/pi/skills/
+/stow/pi/**/.DS_Store
+/stow/pi/**/node_modules/

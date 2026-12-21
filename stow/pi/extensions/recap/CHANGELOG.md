@@ -1,0 +1,65 @@
+# @nicknisi/pi-recap
+
+## 0.1.7
+
+### Patch Changes
+
+- 8f195b1: Route recap completion through Pi's model registry so extension-registered providers work, and report background generation failures without terminating Pi.
+
+## 0.1.6
+
+### Patch Changes
+
+- d19e6c8: Use the theme's `customMessageBg` token for the recap card background instead of a hardcoded truecolor, so the card fits every theme while staying distinct from messages.
+
+## 0.1.5
+
+### Patch Changes
+
+- 9721370: Fix model fallback and OAuth auth support in recap and session-name
+
+  - Cache the last seen session model from `before_agent_start` and `agent_settled` events so auto-recap can fall back when the agent is idle (`ctx.model` is only set during active turns)
+  - Fix auth checks to accept OAuth and header-based auth methods, not just API keys (`getApiKeyAndHeaders` returns `ok: true` with `headers` but no `apiKey` for OAuth providers)
+
+## 0.1.4
+
+### Patch Changes
+
+- 35f60f5: Fall back to the current session model when a configured model override is absent or unavailable.
+
+## 0.1.3
+
+### Patch Changes
+
+- d1e7b44: Read config from the real agent dir instead of a hardcoded `~/.pi/agent`.
+
+  Both packages built their config path from `os.homedir()`, so anyone running a
+  non-default agent dir (`PI_CODING_AGENT_DIR`, or a harness that sets it) had
+  their config silently ignored — and in recap's case, writes landed in the wrong
+  place too. They now use `getAgentDir()`, like the other packages. recap also
+  resolves the path per call, so a config it just wrote is visible to the next
+  read.
+
+## 0.1.2
+
+### Patch Changes
+
+- 74e29ab: Publish compiled JS alongside the TypeScript sources.
+
+  `exports` now resolves to `./dist/index.js` and `./dist/index.d.ts`, while the
+  `pi` manifest keeps pointing at `./index.ts`. pi is unaffected — it loads
+  extensions through jiti, which transpiles TypeScript on the fly, and local path
+  installs still need no build step.
+
+  This fixes every _other_ consumer. Node refuses to strip types inside
+  `node_modules` (`ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`), so anything
+  `tsc`-built that imported one of these packages crashed at runtime on the raw
+  sources. Bundlers and type resolution get a proper entry point too.
+
+- 25787d2: Compile under `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`. Unchecked indexed reads are now narrowed or explicitly asserted where the index is in range by construction, and optional properties that can legitimately hold `undefined` declare it. Packages ship raw TypeScript, so this also affects how consumers typecheck against them; runtime behavior is unchanged.
+
+## 0.1.1
+
+### Patch Changes
+
+- 648e6df: Add repository/homepage metadata, MIT license field, and oxfmt-canonical package.json formatting for npm provenance links.
