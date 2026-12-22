@@ -116,7 +116,7 @@ and arrange `stow/some-app/` relative to that directory. Register special packag
 
 Before linking, the target directory should already exist if the application owns it. This prevents the dotfiles tooling from inventing or replacing application-managed directories.
 
-## Safely migrate an existing target
+## Resolve conflicts at an existing target
 
 Never use `stow --adopt`. It can silently import machine-local files into the repository.
 
@@ -127,7 +127,7 @@ Never use `stow --adopt`. It can silently import machine-local files into the re
    readlink ~/.config/bat/config
    ```
 
-2. If the target is a confirmed legacy symlink into this checkout, remove only that link after its source has been moved into the Stow package.
+2. If the conflict is a symlink, verify where it points before removing it. Remove only the conflicting link, not its source.
 
 3. If the target is a local user-owned file or directory, back it up first:
 

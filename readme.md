@@ -4,7 +4,7 @@ This repo is a collection of my Neovim, tmux, zsh, etc. configurations. This dot
 
 ## Install
 
-This repository is being migrated to [GNU Stow](https://www.gnu.org/software/stow/). Stow manages symlinks only; Homebrew provisioning, macOS defaults, TPM setup, and login-shell changes are deliberately separate operations.
+This repository uses [GNU Stow](https://www.gnu.org/software/stow/) to link configuration files. Homebrew provisioning, macOS defaults, TPM setup, and login-shell changes are separate operations.
 
 1. `git clone https://github.com/nwaywood/dotfiles.git ~/.dotfiles`
 1. `cd ~/.dotfiles`
@@ -13,7 +13,7 @@ This repository is being migrated to [GNU Stow](https://www.gnu.org/software/sto
 1. `./bin/dotfiles check --all`
 1. `./bin/dotfiles link --all`
 
-`bin/dotfiles link` runs a Stow simulation before it creates links. Every operation targets `$HOME`, uses `--no-folding`, and only manages the packages explicitly named. `--all` links only the packages listed in `stow/packages.default`; special targets remain opt-in.
+`bin/dotfiles link` runs a Stow simulation before creating links. Each package targets `$HOME` by default, or a subdirectory listed in `stow/packages.targets`. The wrapper uses `--no-folding` so application directories stay local. `--all` selects only the packages in `stow/packages.default`; name opt-in packages explicitly.
 
 Useful commands:
 
@@ -25,9 +25,7 @@ Useful commands:
 ./bin/dotfiles unlink starship       # remove only Stow-created links
 ```
 
-For maintainer instructions on adding a package or safely migrating a new symlink—including XDG, home-dotfile, and application-specific target examples—see [`stow/README.md`](stow/README.md).
-
-The current default packages are `git`, `starship`, shell, tmux, Herdr, and the migrated standalone XDG editor, terminal, and tool configurations. Run `./bin/dotfiles packages` for the authoritative list. macOS-only and special-target configurations remain separate opt-in migrations. Do **not** run `install.sh`: it is now a safe deprecation message rather than a combined installer.
+See [`stow/README.md`](stow/README.md) for examples of adding packages for XDG, home-directory, and application-specific targets.
 
 ### Conflict handling and rollback
 
@@ -43,7 +41,7 @@ Restore that package's recorded backup only when needed. Runtime state, logs, so
 
 ### Herdr runtime state
 
-Only `~/.config/herdr/config.toml` is Stow-managed. `~/.config/herdr` itself remains a real local directory, so session data, logs, sockets, and plugin state stay out of the checkout. Herdr runtime state is backed up under `~/.dotfiles-backup/` before a migration and must never be added to a Stow package.
+Only `~/.config/herdr/config.toml` is Stow-managed. `~/.config/herdr` remains a local directory; keep session data, logs, sockets, and plugin state out of the checkout.
 
 ### Explicit provisioning
 
@@ -80,11 +78,7 @@ Use `./bin/dotfiles unlink vscode` to remove only the Stow-created links.
 
 [Neovim](https://neovim.io/) config is managed by the `nvim` Stow package at `~/.config/nvim`. Inside of [`.zshrc`](stow/shell/.zshrc), the `EDITOR` shell variable is set to `nvim`, defaulting to Neovim for editor tasks, such as git commit messages. Additionally, I have aliased `vim` to `nvim` in [`aliases.zsh`](zsh/aliases.zsh). You can remove this if you would rather not alias the `vim` command to `nvim`.
 
-### Installation
-
-Neovim plugins are managed with [vim-plug](https://github.com/junegunn/vim-plug). To install plugins, run:
-
-`nvim +PlugInstall`
+The default `nvim` package uses [LazyVim](https://www.lazyvim.org/). Launch `nvim` after linking the package to install its plugins on first startup.
 
 ## ZSH Setup
 
@@ -94,11 +88,11 @@ ZSH is configured in [`stow/shell/.zshrc`](stow/shell/.zshrc), which the `shell`
 
 - set the EDITOR to nvim
 - Recursively search the $DOTFILES/zsh directory for files ending in .zsh and source them
-- Setup `oh-my-zsh` and install plugins
-- Add the ~/bin and $DOTFILES/bin directories to the path
+- Set up the Pure prompt and load Homebrew-installed zsh plugins
+- Add `$DOTFILES/bin` and `~/.local/bin` to `PATH`
 - And more...
 
-`nick-pure.zsh-theme` and the custom `my-vi-mode` plugin are in the opt-in `oh-my-zsh` package. Install Oh My Zsh first—the package targets its existing `~/.oh-my-zsh` directory but does not create or install it:
+`nick_pure.zsh-theme` and the custom `my-vi-mode` plugin are in the opt-in `oh-my-zsh` package. Install Oh My Zsh first—the package targets its existing `~/.oh-my-zsh` directory but does not create or install it:
 
 ```bash
 ./bin/dotfiles check oh-my-zsh

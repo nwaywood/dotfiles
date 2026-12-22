@@ -1,8 +1,11 @@
-# Custom karibiner settings for advantage 2
+# Karabiner rules for the Kinesis Advantage 2
 
-To use a custom `.json` file, put it in `~/.config/karibiner/assets/complex_modifications`
+From the repository root, link the opt-in package:
 
-* The names for the keys - https://github.com/pqrs-org/Karabiner-Elements/blob/master/src/apps/PreferencesWindow/Resources/simple_modifications.json
+```bash
+./bin/dotfiles check karabiner
+./bin/dotfiles link karabiner
+```
 
-* To symlink the file in this folder - `ln -s /Users/nick/.dotfiles/kinesis_advantage/karabiner/karabiner.json /Users/nick/.config/karabiner/assets/complex_modifications/karabiner.json`
+Stow links the rule file to `~/.config/karabiner/assets/complex_modifications/karabiner.json`. Enable the rules you want in Karabiner-Elements under **Complex Modifications**. The active profile at `~/.config/karabiner/karabiner.json` stays local.
 

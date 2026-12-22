@@ -3,24 +3,16 @@ settings-local.zsh
 .netrwhist
 zsh/work.zsh
 
-# ignore this because nvim config is lua now but vscode is still vimscript
-config/nvim/autoload/plug.vim
-vscode/plugged
+/vscode/plugged/
 
-config/nvim/plugged
-config/nvim/projects.txt
 # Karabiner's active profile and automatic backups are machine-local state.
-/config/karabiner/
 /stow/karabiner/.config/karabiner/automatic_backups/
 /stow/karabiner/.config/karabiner/karabiner.json
-config/nvim/plugin/packer_compiled.lua
 
 # GitHub CLI host data may contain OAuth credentials; only config.yml is Stow-managed.
-/config/gh/
-/stow/gh/.config/gh/hosts.yml
+**/gh/hosts.yml
 
 # Herdr configuration is Stow-managed; runtime state remains local to ~/.config/herdr.
-/config/herdr/
 /stow/herdr/.config/herdr/.plugins.lock
 /stow/herdr/.config/herdr/*.log
 /stow/herdr/.config/herdr/*.sock
