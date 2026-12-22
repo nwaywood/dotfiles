@@ -1,7 +1,7 @@
 git:
-  paging:
-    colorArg: always
-    pager: delta --dark --diff-so-fancy --paging=never
+  diffRenderers:
+    - colorArg: always
+      command: delta --dark --diff-so-fancy --paging=never
 # pager: delta --paging=never --24-bit-color=never
 # git:
 #   paging:
