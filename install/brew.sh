@@ -14,11 +14,10 @@ brew install zsh
 # CLI tools
 brew install z
 brew install fzf
-brew install fzy
 brew install tree
 brew install jq
 brew install fd # good find
-brew install exa # good ls
+brew install eza # good ls
 brew install bat # good cat
 brew install the_silver_searcher # good grep
 brew install ripgrep # good grep
@@ -29,16 +28,12 @@ brew install zsh-syntax-highlighting
 brew install zsh-vi-mode
 
 # nerd font
-brew tap homebrew/cask-fonts
 brew install font-fira-mono-nerd-font
-brew tap epk/epk
-brew install --cask font-sf-mono-nerd-font
 
 # neovim
 brew install neovim
 brew install python3
-brew install node # for coc.nvim
-brew install go # for hexokinase
+brew install node 
 
 # macos apps
 brew install --cask raycast
