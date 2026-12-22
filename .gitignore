@@ -13,7 +13,6 @@ config/nvim/projects.txt
 /config/karabiner/
 /stow/karabiner/.config/karabiner/automatic_backups/
 /stow/karabiner/.config/karabiner/karabiner.json
-config/lvim/plugin/packer_compiled.lua
 config/nvim/plugin/packer_compiled.lua
 
 # GitHub CLI host data may contain OAuth credentials; only config.yml is Stow-managed.

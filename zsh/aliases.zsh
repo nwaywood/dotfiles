@@ -34,7 +34,6 @@ alias lg="lazygit"
 alias cat="bat -pp --theme=TwoDark"
 alias k="kubectl"
 alias ka="kubectl --as admin --as-group system:masters"
-# alias vimg='open -a emacs'
 
 mkcd () {
     test -d "$1" || mkdir "$1" && cd "$1"

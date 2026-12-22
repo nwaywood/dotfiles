@@ -369,11 +369,6 @@ live_config_reload: true
 #   - (macOS) /bin/bash --login
 #   - (Linux/BSD) user login shell
 #   - (Windows) powershell
-# shell:
-#   program: /bin/zsh
-#   args:
-#     - -c
-#     - exec zsh -e nnn
 
 # Startup directory
 #

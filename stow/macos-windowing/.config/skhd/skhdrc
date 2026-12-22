@@ -79,8 +79,6 @@ ctrl + alt + cmd - b : yabai -m space --layout bsp
 alt + shift - b : open -a 'Brave Browser.app'
 alt + shift - t : open -a 'kitty.app'
 alt + shift - s : open -a 'Slack.app'
-# hack till https://github.com/alacritty/alacritty/issues/607 is resolved
-ctrl + alt + cmd - space : open -na Alacritty.app --args -e zsh -ic nnn
 # ctrl + alt + cmd - space : open -na 'Finder.app'
 ctrl + alt + cmd - return : /Applications/kitty.app/Contents/MacOS/kitty --single-instance -d ~
 
