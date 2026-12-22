@@ -92,13 +92,6 @@ ZSH is configured in [`stow/shell/.zshrc`](stow/shell/.zshrc), which the `shell`
 - Add `$DOTFILES/bin` and `~/.local/bin` to `PATH`
 - And more...
 
-`nick_pure.zsh-theme` and the custom `my-vi-mode` plugin are in the opt-in `oh-my-zsh` package. Install Oh My Zsh first—the package targets its existing `~/.oh-my-zsh` directory but does not create or install it:
-
-```bash
-./bin/dotfiles check oh-my-zsh
-./bin/dotfiles link oh-my-zsh
-```
-
 ## Tmux Setup
 
 Tmux is a terminal multiplexor which lets you create windows and splits in the terminal that you can attach and detach from. I use it to keep multiple projects open in separate windows and sessions and to create an IDE-like environment to work in where I can have my code open in Neovim and a shell open to run tests/scripts. Tmux is configured in ~/.tmux.conf, and in tmux/theme.sh, which defines the colors used, the layout of the tmux bar, and what what will be displayed, including the time and date, open windows, tmux session name, computer name. If not running on macOS, this configuration should be removed.

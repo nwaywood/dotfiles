@@ -1,7 +1,6 @@
 # Packages linked by `bin/dotfiles link --all`.
 git
 starship
-alacritty
 cmux
 ghostty
 kitty
