@@ -53,6 +53,7 @@ Stow manages links only. Run provisioning steps independently and only when want
 ./install/brew.sh  # Homebrew packages and applications
 ./install/osx.sh   # macOS defaults
 ./install/tmux.sh  # idempotent TPM setup
+./install/zsh.sh   # set zsh as the login shell
 ```
 
 ## Pi setup
@@ -86,6 +87,8 @@ Neovim plugins are managed with [vim-plug](https://github.com/junegunn/vim-plug)
 `nvim +PlugInstall`
 
 ## ZSH Setup
+
+To make zsh your login shell, run `./install/zsh.sh`, then log out and back in. The script uses the zsh on your `PATH` if it is listed in `/etc/shells`, or falls back to `/bin/zsh` if it is listed there. Linking the `shell` package does not change your login shell.
 
 ZSH is configured in [`stow/shell/.zshrc`](stow/shell/.zshrc), which the `shell` package links to `~/.zshrc`. The following occurs in this file:
 

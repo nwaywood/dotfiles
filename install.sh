@@ -13,5 +13,6 @@ Provisioning is deliberately separate and must be explicitly requested:
   ./install/brew.sh    # Homebrew packages
   ./install/osx.sh     # macOS defaults
   ./install/tmux.sh    # TPM setup
+  ./install/zsh.sh     # Set zsh as the login shell
 EOF
 exit 1
